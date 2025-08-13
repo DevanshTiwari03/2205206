@@ -1,0 +1,88 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+    <div class="card" style="max-width: 500px; margin: 2rem auto;">
+        <div class="card-header">
+            <h2><i class="fas fa-user-plus"></i> Register for Smart Bins</h2>
+        </div>
+        <div class="card-body">
+            <% if (error) { %>
+                <div class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i> <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/auth/register" method="POST">
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" name="password" required minlength="6">
+                    <small>Password must be at least 6 characters long</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="role"><i class="fas fa-user-tag"></i> Account Type</label>
+                    <select id="role" name="role" required>
+                        <option value="citizen">Citizen</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                    <small>Select "Citizen" for normal users, "Administrator" for waste management staff</small>
+                </div>
+
+                <button type="submit" class="btn btn-success" style="width: 100%;">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #dee2e6;">
+                <p>Already have an account? <a href="/auth/login">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="max-width: 600px; margin: 2rem auto;">
+        <div class="card-header">
+            <h3><i class="fas fa-shield-alt"></i> Account Types</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h4><i class="fas fa-user"></i> Citizen Account</h4>
+                    <ul>
+                        <li>Find nearby waste bins</li>
+                        <li>Check bin status and availability</li>
+                        <li>Report bin issues</li>
+                        <li>Access educational content</li>
+                        <li>Take waste sorting quizzes</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h4><i class="fas fa-user-shield"></i> Administrator Account</h4>
+                    <ul>
+                        <li>Monitor all bins in the system</li>
+                        <li>Add, edit, and manage bins</li>
+                        <li>Handle citizen reports</li>
+                        <li>View analytics and statistics</li>
+                        <li>Manage users and system settings</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

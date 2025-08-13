@@ -1,0 +1,141 @@
+<%- include('partials/header') %>
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-home"></i> Welcome back, <%= user.name %>!</h2>
+        </div>
+        <div class="card-body">
+            <p>Your citizen dashboard for the Smart Bins waste management system. Here you can find bins, report issues, and learn about proper waste disposal.</p>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value"><i class="fas fa-map-marker-alt" style="color: #3498db;"></i></div>
+            <div class="stat-label">Find Bins Near You</div>
+            <a href="/bins" class="btn btn-primary mt-2">View All Bins</a>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-value"><i class="fas fa-flag" style="color: #e74c3c;"></i></div>
+            <div class="stat-label">Report Bin Issues</div>
+            <a href="/reports/new" class="btn btn-danger mt-2">Report Issue</a>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-value"><i class="fas fa-graduation-cap" style="color: #27ae60;"></i></div>
+            <div class="stat-label">Learn Waste Sorting</div>
+            <a href="/education" class="btn btn-success mt-2">Start Learning</a>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-value"><i class="fas fa-history" style="color: #f39c12;"></i></div>
+            <div class="stat-label">Your Reports</div>
+            <a href="/reports" class="btn btn-warning mt-2">View Reports</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-search"></i> Quick Actions</h3>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-column gap-2">
+                        <a href="/bins/nearby" class="btn btn-outline-primary">
+                            <i class="fas fa-compass"></i> Find Nearby Bins
+                        </a>
+                        <a href="/bins/map" class="btn btn-outline-success">
+                            <i class="fas fa-map"></i> View Bin Map
+                        </a>
+                        <a href="/reports/new" class="btn btn-outline-danger">
+                            <i class="fas fa-plus"></i> Report New Issue
+                        </a>
+                        <a href="/education/quiz" class="btn btn-outline-warning">
+                            <i class="fas fa-question-circle"></i> Take Sorting Quiz
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-lightbulb"></i> Waste Sorting Tips</h3>
+                </div>
+                <div class="card-body">
+                    <div class="tips-grid">
+                        <div class="tip-category">
+                            <div class="tip-header wet">
+                                <i class="fas fa-leaf"></i> Wet Waste
+                            </div>
+                            <div class="tip-content">
+                                <p><strong>Examples:</strong> Food scraps, vegetable peels, fruit waste</p>
+                                <p><small>Organic waste that can be composted</small></p>
+                            </div>
+                        </div>
+
+                        <div class="tip-category">
+                            <div class="tip-header dry">
+                                <i class="fas fa-trash"></i> Dry Waste
+                            </div>
+                            <div class="tip-content">
+                                <p><strong>Examples:</strong> Tissues, ceramics, non-recyclable items</p>
+                                <p><small>Non-biodegradable waste for landfills</small></p>
+                            </div>
+                        </div>
+
+                        <div class="tip-category">
+                            <div class="tip-header recyclable">
+                                <i class="fas fa-recycle"></i> Recyclable
+                            </div>
+                            <div class="tip-content">
+                                <p><strong>Examples:</strong> Paper, plastic bottles, glass, metals</p>
+                                <p><small>Materials that can be processed and reused</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <a href="/education" class="btn btn-primary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-info-circle"></i> How to Use Smart Bins</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3 text-center mb-3">
+                    <i class="fas fa-search" style="font-size: 2rem; color: #3498db; margin-bottom: 1rem;"></i>
+                    <h4>1. Find Bins</h4>
+                    <p>Locate nearby bins using our map or list view with real-time status.</p>
+                </div>
+                <div class="col-md-3 text-center mb-3">
+                    <i class="fas fa-recycle" style="font-size: 2rem; color: #27ae60; margin-bottom: 1rem;"></i>
+                    <h4>2. Sort Waste</h4>
+                    <p>Use our guide to properly sort your waste into the correct bin type.</p>
+                </div>
+                <div class="col-md-3 text-center mb-3">
+                    <i class="fas fa-trash" style="font-size: 2rem; color: #f39c12; margin-bottom: 1rem;"></i>
+                    <h4>3. Dispose</h4>
+                    <p>Dispose of your waste in the appropriate bin based on its type.</p>
+                </div>
+                <div class="col-md-3 text-center mb-3">
+                    <i class="fas fa-flag" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+                    <h4>4. Report Issues</h4>
+                    <p>Help maintain the system by reporting any problems you encounter.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

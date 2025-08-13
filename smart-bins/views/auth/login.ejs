@@ -1,0 +1,60 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+    <div class="card" style="max-width: 400px; margin: 2rem auto;">
+        <div class="card-header">
+            <h2><i class="fas fa-sign-in-alt"></i> Login to Smart Bins</h2>
+        </div>
+        <div class="card-body">
+            <% if (error) { %>
+                <div class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i> <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/auth/login" method="POST">
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #dee2e6;">
+                <p>Don't have an account? <a href="/auth/register">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="max-width: 600px; margin: 2rem auto;">
+        <div class="card-header">
+            <h3><i class="fas fa-info-circle"></i> Demo Accounts</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h4><i class="fas fa-user-shield"></i> Admin Account</h4>
+                    <p><strong>Email:</strong> admin@smartbins.com</p>
+                    <p><strong>Password:</strong> admin123</p>
+                    <p>Access admin dashboard, manage bins, handle reports</p>
+                </div>
+                <div class="col-md-6">
+                    <h4><i class="fas fa-user"></i> Citizen Account</h4>
+                    <p><strong>Email:</strong> citizen@smartbins.com</p>
+                    <p><strong>Password:</strong> citizen123</p>
+                    <p>Find bins, report issues, access educational content</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

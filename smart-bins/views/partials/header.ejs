@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'Smart Bins - Waste Management System' %></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">
+                    <i class="fas fa-recycle"></i>
+                    Smart Bins
+                </a>
+                
+                <ul class="nav-links">
+                    <% if (isAuthenticated) { %>
+                        <% if (user.role === 'admin') { %>
+                            <li><a href="/admin/dashboard"><i class="fas fa-tachometer-alt"></i> Admin Dashboard</a></li>
+                            <li><a href="/admin/bins"><i class="fas fa-trash"></i> Manage Bins</a></li>
+                            <li><a href="/admin/reports"><i class="fas fa-flag"></i> Reports</a></li>
+                            <li><a href="/admin/users"><i class="fas fa-users"></i> Users</a></li>
+                        <% } else { %>
+                            <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                            <li><a href="/bins"><i class="fas fa-map-marker-alt"></i> Find Bins</a></li>
+                            <li><a href="/reports"><i class="fas fa-flag"></i> My Reports</a></li>
+                            <li><a href="/reports/new"><i class="fas fa-plus"></i> Report Issue</a></li>
+                        <% } %>
+                        <li><a href="/education"><i class="fas fa-graduation-cap"></i> Learn</a></li>
+                        <li><a href="/auth/logout" class="btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    <% } else { %>
+                        <li><a href="/education"><i class="fas fa-graduation-cap"></i> Learn</a></li>
+                        <li><a href="/auth/login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                        <li><a href="/auth/register" class="btn"><i class="fas fa-user-plus"></i> Register</a></li>
+                    <% } %>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
