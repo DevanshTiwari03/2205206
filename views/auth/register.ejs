@@ -1,0 +1,205 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-eco text-white text-center">
+          <h4 class="mb-0">
+            <i class="bi bi-person-plus me-2"></i>Join Smart Bins
+          </h4>
+        </div>
+        <div class="card-body p-4">
+          <!-- Display flash messages -->
+          <% if (typeof error !== 'undefined' && error.length > 0) { %>
+            <% error.forEach(function(msg) { %>
+              <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <%= msg %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            <% }); %>
+          <% } %>
+          
+          <form action="/auth/register" method="POST" id="registerForm" novalidate>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="name" class="form-label">Full Name</label>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-person"></i>
+                  </span>
+                  <input type="text" class="form-control" id="name" name="name" 
+                         placeholder="Enter your full name" required maxlength="100">
+                  <div class="invalid-feedback">
+                    Please provide your full name.
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6 mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-envelope"></i>
+                  </span>
+                  <input type="email" class="form-control" id="email" name="email" 
+                         placeholder="Enter your email" required>
+                  <div class="invalid-feedback">
+                    Please provide a valid email address.
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-lock"></i>
+                  </span>
+                  <input type="password" class="form-control" id="password" name="password" 
+                         placeholder="Create a password" required minlength="6">
+                  <button type="button" class="btn btn-outline-secondary" id="togglePassword">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                  <div class="invalid-feedback">
+                    Password must be at least 6 characters long.
+                  </div>
+                </div>
+                <div class="form-text">
+                  Password should be at least 6 characters long and contain letters and numbers.
+                </div>
+              </div>
+              
+              <div class="col-md-6 mb-3">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-lock-fill"></i>
+                  </span>
+                  <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" 
+                         placeholder="Confirm your password" required>
+                  <div class="invalid-feedback">
+                    Passwords do not match.
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mb-4">
+              <label for="role" class="form-label">Account Type</label>
+              <select class="form-select" id="role" name="role" required>
+                <option value="">Choose your role...</option>
+                <option value="citizen" selected>Citizen - Report issues and find bins</option>
+                <option value="admin">Admin - Manage bins and reports</option>
+              </select>
+              <div class="form-text">
+                <small>
+                  <strong>Citizen:</strong> Access bin locations, report issues, and educational content.<br>
+                  <strong>Admin:</strong> Full system access including bin management and user reports.
+                </small>
+              </div>
+            </div>
+            
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="terms" name="terms" required>
+              <label class="form-check-label" for="terms">
+                I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> 
+                and <a href="#" class="text-decoration-none">Privacy Policy</a>
+              </label>
+              <div class="invalid-feedback">
+                You must agree to the terms and conditions.
+              </div>
+            </div>
+            
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="newsletter" name="newsletter">
+              <label class="form-check-label" for="newsletter">
+                Subscribe to environmental tips and platform updates
+              </label>
+            </div>
+            
+            <div class="d-grid">
+              <button type="submit" class="btn btn-eco btn-lg">
+                <i class="bi bi-person-plus me-2"></i>Create Account
+              </button>
+            </div>
+          </form>
+          
+          <hr class="my-4">
+          
+          <div class="text-center">
+            <p class="mb-2">Already have an account?</p>
+            <a href="/auth/login" class="btn btn-outline-success">
+              <i class="bi bi-box-arrow-in-right me-2"></i>Login Here
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Password toggle functionality
+document.getElementById('togglePassword').addEventListener('click', function() {
+  const passwordField = document.getElementById('password');
+  const toggleIcon = this.querySelector('i');
+  
+  if (passwordField.type === 'password') {
+    passwordField.type = 'text';
+    toggleIcon.classList.remove('bi-eye');
+    toggleIcon.classList.add('bi-eye-slash');
+  } else {
+    passwordField.type = 'password';
+    toggleIcon.classList.remove('bi-eye-slash');
+    toggleIcon.classList.add('bi-eye');
+  }
+});
+
+// Password confirmation validation
+function validatePasswordMatch() {
+  const password = document.getElementById('password').value;
+  const confirmPassword = document.getElementById('confirmPassword').value;
+  const confirmField = document.getElementById('confirmPassword');
+  
+  if (password !== confirmPassword) {
+    confirmField.setCustomValidity('Passwords do not match');
+    confirmField.classList.add('is-invalid');
+  } else {
+    confirmField.setCustomValidity('');
+    confirmField.classList.remove('is-invalid');
+  }
+}
+
+document.getElementById('password').addEventListener('input', validatePasswordMatch);
+document.getElementById('confirmPassword').addEventListener('input', validatePasswordMatch);
+
+// Form validation
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+  const form = this;
+  
+  // Additional password validation
+  validatePasswordMatch();
+  
+  if (!form.checkValidity()) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  
+  form.classList.add('was-validated');
+});
+
+// Real-time validation feedback
+document.querySelectorAll('.form-control, .form-select').forEach(function(element) {
+  element.addEventListener('blur', function() {
+    if (this.checkValidity()) {
+      this.classList.remove('is-invalid');
+      this.classList.add('is-valid');
+    } else {
+      this.classList.remove('is-valid');
+      this.classList.add('is-invalid');
+    }
+  });
+});
+</script>

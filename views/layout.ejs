@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <%- include('partials/navbar') %>
+  
+  <main class="flex-grow-1">
+    <!-- Flash Messages -->
+    <% if (typeof messages !== 'undefined' && messages) { %>
+      <div class="container mt-3">
+        <% if (messages.error && messages.error.length > 0) { %>
+          <% messages.error.forEach(function(message) { %>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>
+              <%= message %>
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          <% }); %>
+        <% } %>
+        
+        <% if (messages.success && messages.success.length > 0) { %>
+          <% messages.success.forEach(function(message) { %>
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              <i class="bi bi-check-circle-fill me-2"></i>
+              <%= message %>
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          <% }); %>
+        <% } %>
+        
+        <% if (messages.warning && messages.warning.length > 0) { %>
+          <% messages.warning.forEach(function(message) { %>
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+              <i class="bi bi-exclamation-circle-fill me-2"></i>
+              <%= message %>
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          <% }); %>
+        <% } %>
+        
+        <% if (messages.info && messages.info.length > 0) { %>
+          <% messages.info.forEach(function(message) { %>
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+              <i class="bi bi-info-circle-fill me-2"></i>
+              <%= message %>
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          <% }); %>
+        <% } %>
+      </div>
+    <% } %>
+    
+    <!-- Page Content -->
+    <%- body %>
+  </main>
+  
+  <%- include('partials/footer') %>
+  <%- include('partials/scripts') %>
+</body>
+</html>

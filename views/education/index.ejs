@@ -1,0 +1,131 @@
+<div class="container py-5">
+  <!-- Header -->
+  <div class="row text-center mb-5">
+    <div class="col-lg-8 mx-auto">
+      <h1 class="display-5 fw-bold text-eco mb-3">
+        <i class="bi bi-book me-2"></i>Waste Sorting Guide
+      </h1>
+      <p class="lead text-muted">
+        Learn proper waste segregation techniques to help the environment and improve waste management efficiency.
+      </p>
+    </div>
+  </div>
+
+  <!-- Waste Categories -->
+  <div class="row g-4 mb-5">
+    <% Object.keys(wasteCategories).forEach(function(type) { %>
+      <% const category = wasteCategories[type]; %>
+      <div class="col-lg-4">
+        <div class="card h-100 border-0 shadow-sm waste-<%= type %>">
+          <div class="card-body text-center p-4">
+            <div class="mb-3">
+              <span style="font-size: 4rem;"><%= category.icon %></span>
+            </div>
+            <h4 class="card-title mb-3"><%= category.name %></h4>
+            <p class="card-text mb-4"><%= category.description %></p>
+            
+            <div class="mb-4">
+              <h6 class="fw-bold">Common Items:</h6>
+              <ul class="list-unstyled text-start">
+                <% category.items.slice(0, 4).forEach(function(item) { %>
+                  <li class="mb-1">
+                    <i class="bi bi-check-circle text-success me-2"></i><%= item %>
+                  </li>
+                <% }); %>
+                <% if (category.items.length > 4) { %>
+                  <li class="text-muted">
+                    <small>+ <%= category.items.length - 4 %> more items...</small>
+                  </li>
+                <% } %>
+              </ul>
+            </div>
+            
+            <a href="/education/guide?category=<%= type %>" class="btn btn-<%= category.color %> btn-lg">
+              Learn More <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="row g-3 mb-5">
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm bg-success text-white">
+        <div class="card-body text-center">
+          <div class="mb-3">
+            <i class="bi bi-question-circle" style="font-size: 3rem;"></i>
+          </div>
+          <h5 class="card-title">Test Your Knowledge</h5>
+          <p class="card-text">Take our interactive quiz to test your waste sorting skills!</p>
+          <a href="/education/quiz" class="btn btn-warning">
+            <i class="bi bi-play-circle me-2"></i>Start Quiz
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm bg-info text-white">
+        <div class="card-body text-center">
+          <div class="mb-3">
+            <i class="bi bi-lightbulb" style="font-size: 3rem;"></i>
+          </div>
+          <h5 class="card-title">Tips & Tricks</h5>
+          <p class="card-text">Discover best practices for waste reduction and management.</p>
+          <a href="/education/tips" class="btn btn-warning">
+            <i class="bi bi-arrow-right me-2"></i>View Tips
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Environmental Impact -->
+  <div class="row">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm bg-light">
+        <div class="card-body text-center py-5">
+          <h3 class="text-eco mb-4">Why Proper Waste Sorting Matters</h3>
+          <div class="row g-4">
+            <div class="col-md-3">
+              <div class="text-success mb-2">
+                <i class="bi bi-recycle" style="font-size: 2.5rem;"></i>
+              </div>
+              <h5>80%</h5>
+              <p class="text-muted mb-0">Materials can be recycled when sorted properly</p>
+            </div>
+            <div class="col-md-3">
+              <div class="text-success mb-2">
+                <i class="bi bi-tree" style="font-size: 2.5rem;"></i>
+              </div>
+              <h5>17 Trees</h5>
+              <p class="text-muted mb-0">Saved per ton of recycled paper</p>
+            </div>
+            <div class="col-md-3">
+              <div class="text-success mb-2">
+                <i class="bi bi-lightning" style="font-size: 2.5rem;"></i>
+              </div>
+              <h5>95%</h5>
+              <p class="text-muted mb-0">Less energy used when recycling aluminum</p>
+            </div>
+            <div class="col-md-3">
+              <div class="text-success mb-2">
+                <i class="bi bi-droplet" style="font-size: 2.5rem;"></i>
+              </div>
+              <h5>60%</h5>
+              <p class="text-muted mb-0">Water saved when recycling paper</p>
+            </div>
+          </div>
+          
+          <div class="mt-4">
+            <a href="/education/stats" class="btn btn-success">
+              <i class="bi bi-graph-up me-2"></i>View Impact Statistics
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
