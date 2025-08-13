@@ -1,0 +1,103 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">
+      <i class="bi bi-recycle me-2"></i>Smart Bins
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <% if (user) { %>
+          <% if (user.role === 'admin') { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/admin/bins">
+                <i class="bi bi-speedometer2 me-1"></i>Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/reports">
+                <i class="bi bi-flag me-1"></i>Reports
+              </a>
+            </li>
+          <% } else { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/bins">
+                <i class="bi bi-geo-alt me-1"></i>Find Bins
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/bins/map">
+                <i class="bi bi-map me-1"></i>Map View
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/reports">
+                <i class="bi bi-flag me-1"></i>My Reports
+              </a>
+            </li>
+          <% } %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-book me-1"></i>Education
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/education">
+                <i class="bi bi-info-circle me-2"></i>Sorting Guide
+              </a></li>
+              <li><a class="dropdown-item" href="/education/quiz">
+                <i class="bi bi-question-circle me-2"></i>Take Quiz
+              </a></li>
+              <li><a class="dropdown-item" href="/education/tips">
+                <i class="bi bi-lightbulb me-2"></i>Tips & Tricks
+              </a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="/education/stats">
+                <i class="bi bi-graph-up me-2"></i>Impact Stats
+              </a></li>
+            </ul>
+          </li>
+        <% } %>
+      </ul>
+      
+      <ul class="navbar-nav">
+        <% if (user) { %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle me-1"></i><%= user.name %>
+              <% if (user.role === 'admin') { %>
+                <span class="badge bg-warning text-dark ms-2">Admin</span>
+              <% } %>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><h6 class="dropdown-header">
+                <small class="text-muted"><%= user.email %></small>
+              </h6></li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form action="/auth/logout" method="POST" class="d-inline">
+                  <button type="submit" class="dropdown-item">
+                    <i class="bi bi-box-arrow-right me-2"></i>Logout
+                  </button>
+                </form>
+              </li>
+            </ul>
+          </li>
+        <% } else { %>
+          <li class="nav-item">
+            <a class="nav-link" href="/auth/login">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Login
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/auth/register">
+              <i class="bi bi-person-plus me-1"></i>Register
+            </a>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

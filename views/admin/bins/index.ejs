@@ -1,0 +1,301 @@
+<div class="container-fluid py-4">
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="h2 text-eco mb-1">
+            <i class="bi bi-speedometer2 me-2"></i>Admin Dashboard
+          </h1>
+          <p class="text-muted mb-0">Comprehensive bin management and monitoring</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="/reports" class="btn btn-outline-warning">
+            <i class="bi bi-flag me-1"></i>View Reports
+          </a>
+          <a href="/admin/bins/create" class="btn btn-success">
+            <i class="bi bi-plus-circle me-1"></i>Add New Bin
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card stat-card border-0 shadow-sm">
+        <div class="card-body text-center">
+          <div class="stat-icon mb-2">
+            <i class="bi bi-collection"></i>
+          </div>
+          <h3 class="stat-number"><%= stats.total %></h3>
+          <p class="stat-label">Total Bins</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body text-center">
+          <div class="text-success mb-2">
+            <i class="bi bi-check-circle" style="font-size: 2rem;"></i>
+          </div>
+          <h3 class="h4 mb-1"><%= stats.active %></h3>
+          <p class="text-muted mb-0 small">Active Bins</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body text-center">
+          <div class="text-danger mb-2">
+            <i class="bi bi-exclamation-triangle" style="font-size: 2rem;"></i>
+          </div>
+          <h3 class="h4 mb-1"><%= stats.full %></h3>
+          <p class="text-muted mb-0 small">Full Bins</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body text-center">
+          <div class="text-warning mb-2">
+            <i class="bi bi-tools" style="font-size: 2rem;"></i>
+          </div>
+          <h3 class="h4 mb-1"><%= stats.maintenance %></h3>
+          <p class="text-muted mb-0 small">Under Maintenance</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Secondary Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body text-center">
+          <div class="text-info mb-2">
+            <i class="bi bi-percent" style="font-size: 2rem;"></i>
+          </div>
+          <h3 class="h4 mb-1"><%= stats.avgFill %>%</h3>
+          <p class="text-muted mb-0 small">Average Fill Level</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body text-center">
+          <div class="text-warning mb-2">
+            <i class="bi bi-flag" style="font-size: 2rem;"></i>
+          </div>
+          <h3 class="h4 mb-1"><%= stats.pendingReports || 0 %></h3>
+          <p class="text-muted mb-0 small">Pending Reports</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title">Bin Types Distribution</h6>
+          <div class="row text-center">
+            <div class="col">
+              <span class="badge waste-wet me-1">🥬</span>
+              <strong><%= stats.wet %></strong> Wet
+            </div>
+            <div class="col">
+              <span class="badge waste-dry me-1">🗑️</span>
+              <strong><%= stats.dry %></strong> Dry
+            </div>
+            <div class="col">
+              <span class="badge waste-recyclable me-1">♻️</span>
+              <strong><%= stats.recyclable %></strong> Recyclable
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters and Search -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <form method="GET" action="/admin/bins" class="row g-3">
+            <div class="col-md-2">
+              <label for="search" class="form-label">Search</label>
+              <input type="text" name="search" id="search" class="form-control" 
+                     placeholder="Bin ID or Location" value="<%= filters.search || '' %>">
+            </div>
+            
+            <div class="col-md-2">
+              <label for="type" class="form-label">Waste Type</label>
+              <select name="type" id="type" class="form-select">
+                <option value="">All Types</option>
+                <option value="wet" <%= filters.type === 'wet' ? 'selected' : '' %>>Wet Waste</option>
+                <option value="dry" <%= filters.type === 'dry' ? 'selected' : '' %>>Dry Waste</option>
+                <option value="recyclable" <%= filters.type === 'recyclable' ? 'selected' : '' %>>Recyclable</option>
+              </select>
+            </div>
+            
+            <div class="col-md-2">
+              <label for="status" class="form-label">Status</label>
+              <select name="status" id="status" class="form-select">
+                <option value="">All Status</option>
+                <option value="active" <%= filters.status === 'active' ? 'selected' : '' %>>Active</option>
+                <option value="full" <%= filters.status === 'full' ? 'selected' : '' %>>Full</option>
+                <option value="maintenance" <%= filters.status === 'maintenance' ? 'selected' : '' %>>Maintenance</option>
+                <option value="damaged" <%= filters.status === 'damaged' ? 'selected' : '' %>>Damaged</option>
+              </select>
+            </div>
+            
+            <div class="col-md-2">
+              <label for="sort" class="form-label">Sort By</label>
+              <select name="sort" id="sort" class="form-select">
+                <option value="">Bin ID</option>
+                <option value="location" <%= filters.sort === 'location' ? 'selected' : '' %>>Location</option>
+                <option value="type" <%= filters.sort === 'type' ? 'selected' : '' %>>Type</option>
+                <option value="fill" <%= filters.sort === 'fill' ? 'selected' : '' %>>Fill Level</option>
+                <option value="updated" <%= filters.sort === 'updated' ? 'selected' : '' %>>Last Updated</option>
+              </select>
+            </div>
+            
+            <div class="col-md-4 d-flex align-items-end gap-2">
+              <button type="submit" class="btn btn-success">
+                <i class="bi bi-search me-1"></i>Filter
+              </button>
+              <a href="/admin/bins" class="btn btn-outline-secondary">
+                <i class="bi bi-x-circle me-1"></i>Clear
+              </a>
+              <div class="ms-auto">
+                <button type="button" class="btn btn-outline-info" onclick="location.reload()">
+                  <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bins Table -->
+  <div class="row">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">
+            <i class="bi bi-list me-2"></i>Bin Management
+          </h5>
+          <span class="badge bg-secondary"><%= bins.length %> bins shown</span>
+        </div>
+        <div class="card-body p-0">
+          <% if (bins.length === 0) { %>
+            <div class="text-center py-5">
+              <div class="text-muted mb-3">
+                <i class="bi bi-inbox" style="font-size: 4rem;"></i>
+              </div>
+              <h5 class="text-muted">No bins found</h5>
+              <p class="text-muted">Try adjusting your filters or add a new bin.</p>
+              <a href="/admin/bins/create" class="btn btn-success">
+                <i class="bi bi-plus-circle me-1"></i>Add First Bin
+              </a>
+            </div>
+          <% } else { %>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Bin ID</th>
+                    <th>Location</th>
+                    <th>Type</th>
+                    <th>Capacity</th>
+                    <th>Fill Level</th>
+                    <th>Status</th>
+                    <th>Last Updated</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% bins.forEach(function(bin) { %>
+                    <tr data-bin-id="<%= bin.binId %>">
+                      <td>
+                        <strong><%= bin.binId %></strong>
+                      </td>
+                      <td>
+                        <div class="text-truncate" style="max-width: 200px;" title="<%= bin.location %>">
+                          <i class="bi bi-geo-alt text-muted me-1"></i><%= bin.location %>
+                        </div>
+                      </td>
+                      <td>
+                        <% if (bin.type === 'wet') { %>
+                          <span class="badge waste-wet">🥬 Wet</span>
+                        <% } else if (bin.type === 'dry') { %>
+                          <span class="badge waste-dry">🗑️ Dry</span>
+                        <% } else { %>
+                          <span class="badge waste-recyclable">♻️ Recyclable</span>
+                        <% } %>
+                      </td>
+                      <td><%= bin.capacity %>L</td>
+                      <td>
+                        <div class="d-flex align-items-center">
+                          <div class="progress me-2" style="width: 80px; height: 8px;">
+                            <div class="progress-bar fill-progress <%= bin.currentFill >= 80 ? 'bg-danger' : bin.currentFill >= 60 ? 'bg-warning' : 'bg-success' %>" 
+                                 style="width: <%= bin.currentFill %>%"></div>
+                          </div>
+                          <small class="fill-text"><%= bin.currentFill %>%</small>
+                        </div>
+                      </td>
+                      <td>
+                        <span class="badge bg-<%= bin.statusColor %> status-badge">
+                          <%= bin.status.charAt(0).toUpperCase() + bin.status.slice(1) %>
+                        </span>
+                      </td>
+                      <td>
+                        <small class="text-muted">
+                          <%= new Date(bin.lastUpdated).toLocaleDateString() %>
+                        </small>
+                      </td>
+                      <td>
+                        <div class="btn-group btn-group-sm" role="group">
+                          <a href="/admin/bins/<%= bin.binId %>" class="btn btn-outline-info" title="View Details">
+                            <i class="bi bi-eye"></i>
+                          </a>
+                          <a href="/admin/bins/<%= bin.binId %>/edit" class="btn btn-outline-primary" title="Edit">
+                            <i class="bi bi-pencil"></i>
+                          </a>
+                          <form action="/admin/bins/<%= bin.binId %>?_method=DELETE" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-outline-danger" title="Delete"
+                                    data-confirm-delete="Are you sure you want to delete bin <%= bin.binId %>?">
+                              <i class="bi bi-trash"></i>
+                            </button>
+                          </form>
+                        </div>
+                      </td>
+                    </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto Refresh Notice -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="alert alert-info border-0">
+        <i class="bi bi-info-circle me-2"></i>
+        <strong>Real-time Updates:</strong> Bin data refreshes automatically every 30 seconds. 
+        The background simulation continuously updates fill levels and status.
+      </div>
+    </div>
+  </div>
+</div>

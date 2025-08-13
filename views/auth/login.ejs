@@ -1,0 +1,141 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-eco text-white text-center">
+          <h4 class="mb-0">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Login to Smart Bins
+          </h4>
+        </div>
+        <div class="card-body p-4">
+          <!-- Display flash messages -->
+          <% if (typeof error !== 'undefined' && error.length > 0) { %>
+            <% error.forEach(function(msg) { %>
+              <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <%= msg %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            <% }); %>
+          <% } %>
+          
+          <% if (typeof success !== 'undefined' && success.length > 0) { %>
+            <% success.forEach(function(msg) { %>
+              <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <%= msg %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            <% }); %>
+          <% } %>
+          
+          <form action="/auth/login" method="POST" id="loginForm" novalidate>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email Address</label>
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-envelope"></i>
+                </span>
+                <input type="email" class="form-control" id="email" name="email" 
+                       placeholder="Enter your email" required>
+                <div class="invalid-feedback">
+                  Please provide a valid email address.
+                </div>
+              </div>
+            </div>
+            
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-lock"></i>
+                </span>
+                <input type="password" class="form-control" id="password" name="password" 
+                       placeholder="Enter your password" required minlength="6">
+                <button type="button" class="btn btn-outline-secondary" id="togglePassword">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <div class="invalid-feedback">
+                  Password must be at least 6 characters long.
+                </div>
+              </div>
+            </div>
+            
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="rememberMe" name="rememberMe">
+              <label class="form-check-label" for="rememberMe">
+                Remember me
+              </label>
+            </div>
+            
+            <div class="d-grid">
+              <button type="submit" class="btn btn-eco btn-lg">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Login
+              </button>
+            </div>
+          </form>
+          
+          <hr class="my-4">
+          
+          <div class="text-center">
+            <p class="mb-2">Don't have an account?</p>
+            <a href="/auth/register" class="btn btn-outline-success">
+              <i class="bi bi-person-plus me-2"></i>Create Account
+            </a>
+          </div>
+          
+          <div class="text-center mt-3">
+            <small class="text-muted">
+              <a href="#" class="text-decoration-none">Forgot your password?</a>
+            </small>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Demo Accounts -->
+      <div class="card mt-3 border-warning">
+        <div class="card-header bg-warning text-dark">
+          <h6 class="mb-0">
+            <i class="bi bi-info-circle me-2"></i>Demo Accounts
+          </h6>
+        </div>
+        <div class="card-body">
+          <small>
+            <strong>Admin:</strong> admin@smartbins.com / password123<br>
+            <strong>Citizen:</strong> citizen@smartbins.com / password123
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Password toggle functionality
+document.getElementById('togglePassword').addEventListener('click', function() {
+  const passwordField = document.getElementById('password');
+  const toggleIcon = this.querySelector('i');
+  
+  if (passwordField.type === 'password') {
+    passwordField.type = 'text';
+    toggleIcon.classList.remove('bi-eye');
+    toggleIcon.classList.add('bi-eye-slash');
+  } else {
+    passwordField.type = 'password';
+    toggleIcon.classList.remove('bi-eye-slash');
+    toggleIcon.classList.add('bi-eye');
+  }
+});
+
+// Form validation
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  const form = this;
+  
+  if (!form.checkValidity()) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  
+  form.classList.add('was-validated');
+});
+</script>
