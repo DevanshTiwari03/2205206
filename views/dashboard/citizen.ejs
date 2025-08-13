@@ -1,0 +1,290 @@
+<!-- Hero Section -->
+<section class="bg-gradient-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-3">
+                    Welcome back, <%= user.name %>! 👋
+                </h1>
+                <p class="lead mb-4">
+                    Your personal dashboard for Smart Bins waste management. 
+                    Find bins, report issues, and help keep our city clean.
+                </p>
+            </div>
+            <div class="col-lg-4 text-center">
+                <div class="tip-of-day p-3 rounded" style="background: rgba(255,255,255,0.1);">
+                    <h6 class="fw-bold mb-2">💡 Tip of the Day</h6>
+                    <small><%= tipOfTheDay %></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="py-4">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card stat-card shadow-sm text-center">
+                    <div class="card-body">
+                        <div class="stat-icon text-primary mb-2">
+                            <i class="bi bi-trash-fill"></i>
+                        </div>
+                        <h3 class="fw-bold mb-1"><%= stats.totalBins %></h3>
+                        <p class="text-muted small mb-0">Total Bins</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card stat-card shadow-sm text-center">
+                    <div class="card-body">
+                        <div class="stat-icon text-success mb-2">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <h3 class="fw-bold mb-1"><%= stats.activeBins %></h3>
+                        <p class="text-muted small mb-0">Active Bins</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card stat-card shadow-sm text-center">
+                    <div class="card-body">
+                        <div class="stat-icon text-warning mb-2">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                        </div>
+                        <h3 class="fw-bold mb-1"><%= stats.fullBins %></h3>
+                        <p class="text-muted small mb-0">Full Bins</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card stat-card shadow-sm text-center">
+                    <div class="card-body">
+                        <div class="stat-icon text-info mb-2">
+                            <i class="bi bi-flag-fill"></i>
+                        </div>
+                        <h3 class="fw-bold mb-1"><%= userReports.length %></h3>
+                        <p class="text-muted small mb-0">My Reports</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<div class="container py-4">
+    <div class="row g-4">
+        <!-- Quick Actions -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-lightning-fill me-2"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-3">
+                        <a href="/bins" class="btn btn-outline-primary">
+                            <i class="bi bi-geo-alt me-2"></i>Find Nearby Bins
+                        </a>
+                        <a href="/reports/new" class="btn btn-outline-success">
+                            <i class="bi bi-flag me-2"></i>Report an Issue
+                        </a>
+                        <a href="/education/quiz" class="btn btn-outline-info">
+                            <i class="bi bi-question-circle me-2"></i>Take Waste Quiz
+                        </a>
+                        <a href="/education" class="btn btn-outline-warning">
+                            <i class="bi bi-book me-2"></i>Learn Waste Sorting
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nearby Bins -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-geo-alt-fill me-2"></i>Nearby Bins
+                    </h5>
+                    <a href="/bins" class="btn btn-sm btn-light">View All</a>
+                </div>
+                <div class="card-body">
+                    <% if (nearbyBins.length > 0) { %>
+                        <div class="row g-3">
+                            <% nearbyBins.forEach(bin => { %>
+                                <div class="col-md-6">
+                                    <div class="card bin-card bin-status-<%= bin.status %> h-100">
+                                        <div class="card-body p-3">
+                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                                <div>
+                                                    <h6 class="fw-bold mb-1">
+                                                        <span class="badge waste-<%= bin.type %>">
+                                                            <% if (bin.type === 'wet') { %>🍃<% } %>
+                                                            <% if (bin.type === 'dry') { %>🗂️<% } %>
+                                                            <% if (bin.type === 'recyclable') { %>♻️<% } %>
+                                                            <%= bin.type.toUpperCase() %>
+                                                        </span>
+                                                    </h6>
+                                                    <small class="text-muted"><%= bin.binId %></small>
+                                                </div>
+                                                <span class="status-badge status-<%= bin.status %>">
+                                                    <%= bin.status %>
+                                                </span>
+                                            </div>
+                                            
+                                            <p class="small text-muted mb-2">
+                                                <i class="bi bi-geo-alt me-1"></i><%= bin.location %>
+                                            </p>
+                                            
+                                            <!-- Fill Level -->
+                                            <div class="mb-2">
+                                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                                    <small class="text-muted">Fill Level</small>
+                                                    <small class="fw-bold"><%= bin.currentFill %>%</small>
+                                                </div>
+                                                <div class="fill-level-bar">
+                                                    <div class="fill-level-progress <%= bin.currentFill >= 90 ? 'fill-full' : bin.currentFill >= 70 ? 'fill-high' : bin.currentFill >= 50 ? 'fill-medium' : 'fill-low' %>" 
+                                                         style="width: <%= bin.currentFill %>%"></div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <small class="text-muted">
+                                                    Available: <%= bin.getAvailableCapacity() %>L
+                                                </small>
+                                                <% if (bin.status !== 'active') { %>
+                                                    <a href="/reports/bin/<%= bin.binId %>" class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-flag"></i>
+                                                    </a>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            <% }) %>
+                        </div>
+                    <% } else { %>
+                        <div class="text-center py-4">
+                            <i class="bi bi-inbox text-muted" style="font-size: 3rem;"></i>
+                            <p class="text-muted mt-2">No bins found nearby</p>
+                            <a href="/bins" class="btn btn-primary">View All Bins</a>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Reports -->
+    <% if (userReports.length > 0) { %>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="bi bi-clock-history me-2"></i>Recent Reports
+                        </h5>
+                        <a href="/reports" class="btn btn-sm btn-light">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Bin ID</th>
+                                        <th>Issue Type</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% userReports.slice(0, 5).forEach(report => { %>
+                                        <tr>
+                                            <td><code><%= report.binId %></code></td>
+                                            <td>
+                                                <span class="badge bg-secondary">
+                                                    <%= report.issueType %>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="status-badge status-<%= report.status %>">
+                                                    <%= report.status %>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <small class="text-muted">
+                                                    <%= new Date(report.createdAt).toLocaleDateString() %>
+                                                </small>
+                                            </td>
+                                            <td>
+                                                <a href="/reports/<%= report._id %>" class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <% } %>
+
+    <!-- Bin Type Distribution -->
+    <% if (binTypes.length > 0) { %>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-pie-chart me-2"></i>Bin Distribution by Type
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <% binTypes.forEach(type => { %>
+                                <div class="col-md-4">
+                                    <div class="text-center p-3 border rounded">
+                                        <div class="category-icon text-<%= type._id === 'wet' ? 'success' : type._id === 'dry' ? 'danger' : 'primary' %>">
+                                            <% if (type._id === 'wet') { %>🍃<% } %>
+                                            <% if (type._id === 'dry') { %>🗂️<% } %>
+                                            <% if (type._id === 'recyclable') { %>♻️<% } %>
+                                        </div>
+                                        <h5 class="fw-bold mb-1"><%= type.count %></h5>
+                                        <p class="text-muted mb-1"><%= type._id.charAt(0).toUpperCase() + type._id.slice(1) %> Bins</p>
+                                        <small class="text-muted">Avg Fill: <%= Math.round(type.avgFill) %>%</small>
+                                    </div>
+                                </div>
+                            <% }) %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<script>
+// Auto-refresh dashboard data every 30 seconds
+setInterval(async () => {
+    try {
+        const response = await fetch('/api/stats');
+        const stats = await response.json();
+        
+        // Update statistics if needed
+        console.log('Dashboard stats updated:', stats);
+    } catch (error) {
+        console.error('Failed to refresh dashboard:', error);
+    }
+}, 30000);
+</script>
